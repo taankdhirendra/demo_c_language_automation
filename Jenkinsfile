@@ -7,7 +7,7 @@ pipeline {
         stage('Checkout') {
             steps {
                 git branch: 'main',
-                    url: 'https://github.com/USERNAME/c-program-automation.git'
+                url: 'https://github.com/taankdhirendra/demo_c_language_automation.git'
             }
         }
 

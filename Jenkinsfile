@@ -1,0 +1,52 @@
+
+pipeline {
+    agent any
+
+    stages {
+
+        stage('Checkout') {
+            steps {
+                git branch: 'main',
+                    url: 'https://github.com/USERNAME/c-program-automation.git'
+            }
+        }
+
+        stage('Compile') {
+            steps {
+                sh 'gcc -Wall -Wextra main.c -o main'
+            }
+        }
+
+        stage('Execute') {
+            steps {
+                sh './main'
+            }
+        }
+
+        stage('Test') {
+            steps {
+                sh '''
+                    OUTPUT=$(./main)
+                    echo "$OUTPUT"
+
+                    if [ "$OUTPUT" = "Hello Jenkins Automation!" ]; then
+                        echo "Test Passed"
+                    else
+                        echo "Test Failed"
+                        exit 1
+                    fi
+                '''
+            }
+        }
+    }
+
+    post {
+        success {
+            echo 'C Program Build Successful!'
+        }
+
+        failure {
+            echo 'C Program Build Failed!'
+        }
+    }
+}

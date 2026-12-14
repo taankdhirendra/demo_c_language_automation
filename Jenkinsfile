@@ -29,7 +29,7 @@ pipeline {
                     OUTPUT=$(./main)
                     echo "$OUTPUT"
 
-                    if [ "$OUTPUT" = "Hello Jenkins Automation!" ]; then
+                    if [ "$OUTPUT" = "Welcome to Jenkins CI/CD!" ]; then
                         echo "Test Passed"
                     else
                         echo "Test Failed"

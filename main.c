@@ -2,6 +2,6 @@
 
 int main()
 {
-    printf("Hello Jenkins Automation!\n");
+    printf("Welcome to Jenkins CI/CD!\n");
     return 0;
 }
